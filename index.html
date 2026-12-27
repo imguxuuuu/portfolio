@@ -252,8 +252,8 @@
           <p class="reveal">
             My background includes <strong>1 peer-reviewed IEEE publication</strong>, industrial
             experience at <strong>Robert Bosch</strong> and <strong>Schneider Electric</strong>,
-            a B.Tech in EEE from <strong>Amrita Vishwa Vidyapeetham</strong>, and ongoing
-            professional work in database architecture and process automation. The common thread
+            a B.Tech in EEE from <strong>Amrita Vishwa Vidyapeetham</strong>, and prior
+            professional experience in database architecture and process automation. The common thread
             across all of it is a preference for rigorous, documented, reproducible engineering.
           </p>
           <p class="reveal">
@@ -504,32 +504,35 @@
 
       <div class="exp-list-editorial">
 
-        <!-- AInsurCo (Current) -->
+        <!-- AInsurCo -->
         <div class="exp-item reveal" data-exp>
-          <div class="exp-date">Aug 2025<br>Present</div>
+          <div class="exp-date">Aug 2025<br>Dec 2026</div>
           <div class="exp-content">
-            <p class="exp-role">Data Engineer</p>
+            <p class="exp-role">Platform Engineer</p>
             <p class="exp-company">AInsurCo &nbsp;·&nbsp; Remote — London, UK</p>
-            <p class="exp-company-desc">Architected relational database schemas and built Python-based batch automation pipelines for core insurance data operations.</p>
+            <p class="exp-company-desc">Engineered and maintained a production-grade life insurance policy administration platform end to end — distributed batch processing, SQL Server database architecture, shared Python libraries, and automated regression testing across four interconnected codebases.</p>
             <div class="exp-badge-row">
-              <span class="exp-badge current">Current</span>
-              <span class="exp-badge">SQL</span>
               <span class="exp-badge">Python</span>
+              <span class="exp-badge">SQL Server</span>
               <span class="exp-badge">Celery</span>
-              <span class="exp-badge">Database Architecture</span>
-              <span class="exp-badge">Process Automation</span>
+              <span class="exp-badge">Redis</span>
+              <span class="exp-badge">RabbitMQ</span>
+              <span class="exp-badge">Playwright</span>
+              <span class="exp-badge">GitHub Actions</span>
             </div>
             <div class="exp-detail">
               <div class="exp-detail-inner">
                 <p class="exp-detail-intro">
-                  Redesigned an Excel-dependent data workflow into a structured relational database
-                  and introduced batch automation across core insurance data operations.
+                  Contributed across four codebases — database schema, distributed batch engine,
+                  shared Python library, and automated test framework — on a regulated life
+                  insurance platform processing tens of thousands of policies daily.
                 </p>
                 <ul class="exp-detail-list">
-                  <li>Architected <strong>20+ relational database schemas</strong> for production-grade data operations, applying normalisation, indexing and constraint strategies.</li>
-                  <li>Authored and optimised <strong>50+ SQL stored procedures</strong> for reporting, validation and data pipelines.</li>
-                  <li>Engineered <strong>15+ Python batch automation scripts</strong> (Celery) for scheduled data-processing tasks.</li>
-                  <li>Resolved <strong>25+ data-integrity issues</strong> through constraint enforcement and automated validation.</li>
+                  <li><strong>Batch Processing:</strong> Architected and maintained a Celery-based end-of-day engine — 15 job types, 341 task definitions, two-pool concurrency model (30 I/O + 48 CALC workers) with database-side gating, deadlock retry, and a full failed-task recovery system. Led migration of 212 scripts to a Clean/Hexagonal architecture (4 of 5 phases delivered).</li>
+                  <li><strong>Database Architecture:</strong> Sole architect of the SQL Server schema — 50+ tables, 40+ stored procedures, 81 migration scripts across 16 schema versions (V5.34.1 → V5.50.0). Engineered a 48-step GDPR anonymisation procedure with a 21-check independent verification scan, and a full RBAC system (28 permissions, 11 production roles, Argon2id hashing).</li>
+                  <li><strong>Shared Library:</strong> Authored a reusable Python library consumed by 3 platform services — financial calculations (Decimal throughout, no float in any financial path), Word/Excel document generation (50+ templates in English and German), and structured JSON logging with request-ID correlation across async, threading, and worker processes.</li>
+                  <li><strong>Developer Tooling:</strong> Built an AI-powered Claude Code skill that auto-generates production-ready SQL migration scripts from code diffs, and a pre-push git hook that syncs release artefacts directly into the cloud deployment pipeline on every push to main.</li>
+                  <li><strong>QA Automation:</strong> Built a Playwright + pytest regression framework with 3 suites — smoke tests, UI-vs-database parity checks (schema release sign-off gate), and CSV-driven regression tests where adding a test case requires no code change.</li>
                 </ul>
               </div>
             </div>
