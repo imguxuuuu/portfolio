@@ -117,9 +117,9 @@
         <li><a href="#certifications" data-cursor="nav">Certifications</a></li>
         <li><a href="#contact"         data-cursor="nav">Contact</a></li>
       </ul>
-      <button onclick="openCvModal(event)" class="btn-resume" data-magnetic data-cursor="nav">
+      <a href="assets/resume.pdf" download="Gururaghuraman_Sethuraman_CV.pdf" class="btn-resume" data-magnetic data-cursor="nav">
         <i class="fas fa-download" aria-hidden="true"></i> CV
-      </button>
+      </a>
       <button class="nav-toggle" id="navToggle"
               aria-label="Open navigation menu"
               aria-controls="primary-navigation"
@@ -1165,9 +1165,9 @@
         <a href="https://github.com/imguxuuuu" target="_blank" rel="noopener" class="contact-link">
           <i class="fab fa-github"></i> GitHub
         </a>
-        <button onclick="openCvModal(event)" class="contact-link">
+        <a href="assets/resume.pdf" download="Gururaghuraman_Sethuraman_CV.pdf" class="contact-link">
           <i class="fas fa-file-pdf"></i> Download CV
-        </button>
+        </a>
       </div>
     </div>
   </section>
@@ -1197,104 +1197,5 @@
   <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
   <script src="certifications.js"></script>
   <script src="script.js"></script>
-
-  <!-- ── Cloudflare Turnstile CV-download gate ── -->
-  <div id="cv-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
-    <div id="cv-modal">
-      <button id="cv-modal-close" aria-label="Close">&times;</button>
-      <p id="cv-modal-title">Quick human check</p>
-      <p id="cv-modal-sub">Complete the check below to download the CV.</p>
-      <div class="g-recaptcha"
-           data-sitekey="6LeGAEUuAAAAABawNGBVR0Epj1eBKrvV2tw9fL5G"
-           data-callback="onRecaptchaSuccess"
-           data-theme="dark">
-      </div>
-    </div>
-  </div>
-
-  <style>
-    #cv-modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      z-index: 9999;
-      align-items: center;
-      justify-content: center;
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-    }
-    #cv-modal-overlay.open {
-      display: flex;
-    }
-    #cv-modal {
-      background: #0C0F1C;
-      border: 1px solid rgba(90,92,245,0.25);
-      border-radius: 14px;
-      padding: 2rem 2.5rem 2.25rem;
-      text-align: center;
-      max-width: 360px;
-      width: 90%;
-      position: relative;
-      color: #fff;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-    }
-    #cv-modal-close {
-      position: absolute;
-      top: 0.75rem;
-      right: 1rem;
-      background: none;
-      border: none;
-      color: #666;
-      font-size: 1.6rem;
-      cursor: pointer;
-      line-height: 1;
-      padding: 0;
-      transition: color 0.2s;
-    }
-    #cv-modal-close:hover { color: #fff; }
-    #cv-modal-title {
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin: 0 0 0.35rem;
-      letter-spacing: 0.01em;
-    }
-    #cv-modal-sub {
-      font-size: 0.82rem;
-      color: #888;
-      margin: 0 0 1.4rem;
-      line-height: 1.5;
-    }
-    #cv-modal .g-recaptcha { display: flex; justify-content: center; }
-  </style>
-
-  <script>
-    function openCvModal(e) {
-      e.preventDefault();
-      document.getElementById('cv-modal-overlay').classList.add('open');
-    }
-    function onRecaptchaSuccess(token) {
-      var a = document.createElement('a');
-      a.href = 'assets/resume.pdf';
-      a.download = 'Gururaghuraman_Sethuraman_CV.pdf';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(closeCvModal, 600);
-    }
-    function closeCvModal() {
-      document.getElementById('cv-modal-overlay').classList.remove('open');
-      if (window.grecaptcha) grecaptcha.reset();
-    }
-    document.getElementById('cv-modal-close').addEventListener('click', closeCvModal);
-    document.getElementById('cv-modal-overlay').addEventListener('click', function(e) {
-      if (e.target === this) closeCvModal();
-    });
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') closeCvModal();
-    });
-  </script>
-
-  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </body>
 </html>
