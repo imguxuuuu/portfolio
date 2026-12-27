@@ -151,9 +151,11 @@ if (typeof Lenis !== 'undefined' && isPointerFine) {
     const rawT = Math.max(0, Math.min(1, window.scrollY / animPx));
     const t    = smoothstep(rawT); /* eased 0 → 1 */
 
-    /* ── Background: white → near-black ── */
-    const bgVal = Math.round(lerp(255, 10, t));
-    const bg    = toRgb(bgVal, bgVal, bgVal);
+    /* ── Background: white → Void (#07080F) ── */
+    const r  = Math.round(lerp(255, 7,  t));
+    const g  = Math.round(lerp(255, 8,  t));
+    const b  = Math.round(lerp(255, 15, t));
+    const bg = toRgb(r, g, b);
     heroSticky.style.background = bg;
 
     /* ── Text color: black → white (synchronised with background) ── */
@@ -434,7 +436,7 @@ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const heroWordmark = document.getElementById('heroWordmark');
   const wmPrefix     = document.getElementById('wmPrefix');
   if (heroSticky) {
-    heroSticky.style.background = '#0a0a0a';
+    heroSticky.style.background = '#07080F';
     heroSticky.style.color      = '#ffffff';
   }
   if (heroWordmark && wmPrefix) {

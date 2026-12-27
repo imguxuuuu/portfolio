@@ -6,12 +6,16 @@
 
 /* ── DESIGN TOKENS ── */
 :root {
-  --black:      #000000;
-  --near-black: #0A0A0A;
+  /* ── Silicon Process Palette ── */
+  --black:      #07080F;   /* Void — process chamber deep navy-black */
+  --near-black: #0C0F1C;   /* Chamber — dark card surface */
   --white:      #FFFFFF;
-  --off-white:  #F5F5F3;
-  --gray-light: #D8D8D8;
-  --gray-mid:   #8A8A8A;
+  --off-white:  #F1F3FA;   /* Cleanroom — cool blue-tinted off-white */
+  --gray-light: #C6CEDE;   /* Gate oxide — blue-tinted light border */
+  --gray-mid:   #8A93B0;   /* Doped silicon — blue-tinted mid gray */
+  --indigo:     #5A5CF5;   /* Wafer Indigo — SiO₂ interference primary accent */
+  --plasma:     #18CCE8;   /* Plasma Cyan — etch chamber secondary accent */
+  --gold:       #C8912A;   /* Gold — Au bond wire / contact pad accent */
   --hero:       'Antonio', 'Bebas Neue', sans-serif;
   --display:    'Bebas Neue', sans-serif;
   --body:       'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -62,7 +66,7 @@ ul { list-style: none; }
   top: 0; left: 0;
   height: 2px;
   width: 0%;
-  background: var(--white);
+  background: linear-gradient(to right, var(--indigo), var(--plasma));
   z-index: 99998;
   pointer-events: none;
   transition: width 0.1s linear;
@@ -250,7 +254,7 @@ ul { list-style: none; }
   align-items: center;
   transition: background 0.4s var(--ease);
 }
-#navbar.scrolled { background: rgba(0,0,0,0.85); backdrop-filter: blur(16px); }
+#navbar.scrolled { background: rgba(7,8,15,0.88); backdrop-filter: blur(16px); }
 #navbar.nav-light.scrolled { background: rgba(255,255,255,0.9); backdrop-filter: blur(16px); }
 
 #navbar.nav-light .nav-logo-img { border-color: rgba(0,0,0,0.15); }
@@ -825,7 +829,7 @@ section { position: relative; width: 100%; }
   padding-bottom: 8px;
   border-bottom: 1px solid rgba(255,255,255,0.08);
 }
-.sem-group-label.exposure { color: rgba(255,255,255,0.45); }
+.sem-group-label.exposure { color: rgba(90,92,245,0.8); }
 .sem-group-label.pursuing { color: rgba(255,255,255,0.25); }
 
 .sem-list { display: flex; flex-direction: column; gap: 8px; }
@@ -898,12 +902,12 @@ section { position: relative; width: 100%; }
   color: var(--gray-mid);
 }
 .research-badge.feat {
-  border-color: var(--black);
-  color: var(--black);
+  border-color: var(--indigo);
+  color: var(--indigo);
 }
 .research-badge.award {
-  background: var(--black);
-  border-color: var(--black);
+  background: var(--gold);
+  border-color: var(--gold);
   color: var(--white);
 }
 
@@ -932,7 +936,7 @@ section { position: relative; width: 100%; }
   line-height: 1.7;
   color: rgba(0,0,0,0.5);
   padding: 14px 18px;
-  border-left: 2px solid var(--gray-light);
+  border-left: 2px solid var(--indigo);
   margin: 18px 0;
 }
 .research-skills-row {
@@ -1125,7 +1129,7 @@ section { position: relative; width: 100%; }
   content: '→';
   position: absolute;
   left: 0;
-  color: rgba(255,255,255,0.2);
+  color: rgba(90,92,245,0.55);
 }
 
 /* ==========================================================
@@ -1253,8 +1257,8 @@ section { position: relative; width: 100%; }
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 3px 7px;
-  border: 1px solid rgba(255,255,255,0.2);
-  color: rgba(255,255,255,0.5);
+  border: 1px solid var(--gold);
+  color: var(--gold);
   margin-top: 8px;
 }
 .pub-title {
@@ -1705,7 +1709,7 @@ section { position: relative; width: 100%; }
   letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 3px 9px;
-  background: var(--black);
+  background: var(--indigo);
   color: var(--white);
   margin-top: 10px;
 }
@@ -1717,7 +1721,7 @@ section { position: relative; width: 100%; }
   padding: clamp(80px, 10vw, 140px) 0;
 }
 .next-step-box {
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid rgba(90,92,245,0.28);
   padding: clamp(40px, 5vw, 72px);
   display: grid;
   grid-template-columns: 60px 1fr;
@@ -1726,7 +1730,7 @@ section { position: relative; width: 100%; }
 }
 .next-step-icon-col {
   font-size: 36px;
-  color: rgba(255,255,255,0.18);
+  color: rgba(90,92,245,0.65);
   padding-top: 8px;
 }
 .next-step-label {
@@ -1847,8 +1851,8 @@ footer {
   right: 32px;
   width: 44px;
   height: 44px;
-  background: var(--white);
-  color: var(--black);
+  background: var(--indigo);
+  color: var(--white);
   border: none;
   border-radius: 50%;
   display: flex;
